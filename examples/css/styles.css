@@ -1,15 +1,40 @@
-.red, .blue, .green {
-	display: inline-block;
-	padding: 0.5rem;
-	color: white;
+
+@import url(variables.css);
+@import url(reset.css);
+
+/* Common tags */
+body {
+	font: 13pt/18pt sans-serif;
+	color: var(--primary-fg);
+	background-color: var(--primary-bg);
+	width: 100vw;
+	height: 100svh;
+}
+
+main {
+	max-width: 60rem;
+	padding: var(--spacing-4);
+	margin: auto;
+}
+
+aside, form, dl {
+	margin: var(--spacing-4) 0;
+	border-radius: var(--spacing-2);
+	padding: var(--spacing-4);
+	background-color: var(--secondary-bg);
+	color: var(--secondary-fg);
+	border: var(--border);
+}
+
+pre {
+	margin: var(--spacing-4) 0;
+	border-radius: var(--spacing-2);
+	padding: var(--spacing-4);
+	background-color: var(--tertiary-bg);
+	color: var(--tertiary-fg);
+}
+
+dt {
+	color: var(--highlight-fg);
 	font-weight: bold;
-}
-.red {
-	background-color: red;
-}
-.blue {
-	background-color: blue;
-}
-.green {
-	background-color: green;
 }

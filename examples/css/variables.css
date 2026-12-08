@@ -1,0 +1,92 @@
+
+/* Generic */
+:root {
+	--font-xxs: 0.5rem;
+	--font-xs: 0.75rem;
+	--font-sm: 0.875rem;
+	--font-md: 1rem;
+	--font-lg: 1.125rem;
+	--font-xl: 1.25rem;
+	--font-2xl: 1.5rem;
+	--font-3xl: 1.875rem;
+	--font-4xl: 2rem;
+
+	/* Shadow */
+	--shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+	--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+	--shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);
+	
+	/* Spacing */
+	--spacing-1: 0.25rem;
+	--spacing-2: 0.5rem;
+	--spacing-3: 0.75rem;
+	--spacing-4: 1rem;
+	--spacing-5: 1.25rem;
+	--spacing-6: 1.5rem;
+	--spacing-7: 1.75rem;
+	--spacing-8: 2rem;
+	--spacing-9: 2.25rem;
+	--spacing-10: 2.5rem;
+	--spacing-11: 2.75rem;
+	--spacing-12: 3rem;
+	--spacing-13: 3.25rem;
+	--spacing-14: 3.5rem;
+	--spacing-15: 3.75rem;
+	--spacing-16: 4rem;
+}
+
+/* Specific */
+:root {
+	/* Base colours */
+	--bone: rgb(246,246,242);
+	--bone-light: rgb(253,252,248);
+	--ink: rgb(32,41,52);
+	--ink-raised: rgb(90,95,101);
+	--mist: rgb(234,237,245);
+	--mist-muted: rgb(64,90,121);
+	--chip: #e6ebf4;
+	--peach: #f0ddcd;
+	--terracotta: rgb(139,93,75);
+	--orange: #ef9a5d;
+
+	/* Light mode */
+	/*--page-bg: var(--bone);
+	--card-bg: var(--bone-light);
+	--card-aside-bg: var(--peach);
+	--code-chip-bg: var(--chip);
+	--text-fg: var(--ink);
+	--text-on-aside-fg: var(--ink-raised);
+	--eyebrow-fg: var(--terracotta);
+
+	/* Dark mode */
+	/*--inverse-bg: var(--ink);
+	--inverse-fg: var(--mist);
+	--inverse-heading-fg: var(--bone);
+	--inverse-muted-fg: var(--mist-muted);
+	--inverse-accent-fg: var(--orange);*/
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--primary-bg: var(--ink);
+		--primary-fg: var(--mist);
+		--secondary-bg: var(--bone-light);
+		--secondary-fg: var(--ink);
+		--tertiary-bg: var(--peach);
+		--tertiary-fg: var(--ink-raised);
+	}
+}
+
+@media (prefers-color-scheme: light) {
+	:root {
+		--border: 1px solid rgba(0,0,0,0.1);
+		--primary-bg: var(--bone);
+		--primary-fg: var(--ink);
+		--secondary-bg: var(--bone-light);
+		--secondary-fg: var(--ink-raised);
+		--tertiary-bg: var(--mist);
+		--tertiary-fg: var(--mist-muted);
+		--highlight-fg: var(--terracotta);
+	}
+}
