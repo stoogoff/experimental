@@ -8,6 +8,20 @@
 </head>
 <body>
 
+<nav>
+	<details>
+		<summary><em>q</em></summary>
+		<ul role="list">
+			<li><a href="/examples/">Home</a></li>
+			<li><a href="/examples/basic.html">Basic</a></li>
+			<li><a href="/examples/signals.html">Signals</a></li>
+			<li><a href="/examples/computed.html">Computed</a></li>
+			<li><a href="/examples/models.html">Models</a></li>
+			<li><a href="/examples/components.html">Components</a></li>
+		</ul>
+	</details>
+</nav>
+
 <main>
 	<h1>Computed</h1>
 
@@ -55,13 +69,13 @@ directives.load(document.getElementById('mount'), {
 
 	<p>The <code>computed</code> function returns an instance of the <code>Computed</code> class which extends <code>Signal</code> and has the same interface:</p>
 
-	<dd>
+	<dl>
 		<dt>value <em>(getter / setter)</em></dt>
 		<dd>The value of the signal. Setting a new value fires a <code>ChangeEvent</code> event.</dd>
 
 		<dt>on(fn) <em>(function)</em></dt>
 		<dd>Provide a function (<code>fn</code>) which subscribes to changes to the <code>value</code> property. Returns a function which removes the subscription when called.</dd>
-	</dd>
+	</dl>
 
 	<p>The function passed to computed receives all dependencies as arguments in the order they're declared in the array.</p>
 </main>

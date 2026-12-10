@@ -38,6 +38,8 @@
 
 /* Specific */
 :root {
+	--transition-duration: .3s;
+
 	/* Base colours */
 	--bone: rgb(246,246,242);
 	--bone-light: rgb(253,252,248);
@@ -48,7 +50,7 @@
 	--chip: #e6ebf4;
 	--peach: #f0ddcd;
 	--terracotta: rgb(139,93,75);
-	--orange: #ef9a5d;
+	--orange: rgb(155,91,67);
 
 	/* Light mode */
 	/*--page-bg: var(--bone);
@@ -88,5 +90,9 @@
 		--tertiary-bg: var(--mist);
 		--tertiary-fg: var(--mist-muted);
 		--highlight-fg: var(--terracotta);
+		--button-bg: var(--ink);
+		--button-fg: var(--bone);
+		--button-hover-bg: var(--ink-raised);
+		--button-hover-fg: var(--bone-light);
 	}
 }

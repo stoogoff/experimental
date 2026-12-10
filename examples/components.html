@@ -8,46 +8,62 @@
 </head>
 <body>
 
-<h1>Components</h1>
+<nav>
+	<details>
+		<summary><em>q</em></summary>
+		<ul role="list">
+			<li><a href="/examples/">Home</a></li>
+			<li><a href="/examples/basic.html">Basic</a></li>
+			<li><a href="/examples/signals.html">Signals</a></li>
+			<li><a href="/examples/computed.html">Computed</a></li>
+			<li><a href="/examples/models.html">Models</a></li>
+			<li><a href="/examples/components.html">Components</a></li>
+		</ul>
+	</details>
+</nav>
 
-<p>Two instances of the same component.</p>
+<main>
+	<h1>Components</h1>
 
-<div id="mount">
-	<!-- div data-q-component="counter">
-		<h2>Counter 1</h2>
-		<span data-q-text="count" data-q-class="cssClass"></span>
-		<div>
-			<button data-q-click="increment">Add</button>
-			<button data-q-click="decrement">Subtract</button>
+	<p>Two instances of the same component.</p>
+
+	<div id="mount">
+		<!-- div data-q-component="counter">
+			<h2>Counter 1</h2>
+			<span data-q-text="count" data-q-class="cssClass"></span>
+			<div>
+				<button data-q-click="increment">Add</button>
+				<button data-q-click="decrement">Subtract</button>
+			</div>
 		</div>
-	</div>
-	<div data-q-component="counter">
-		<h2>Counter 2</h2>
-		<span data-q-text="count" data-q-class="cssClass"></span>
+		<div data-q-component="counter">
+			<h2>Counter 2</h2>
+			<span data-q-text="count" data-q-class="cssClass"></span>
+			<div>
+				<button data-q-click="increment">Add</button>
+				<button data-q-click="decrement">Subtract</button>
+			</div>
+		</div -->
+
 		<div>
-			<button data-q-click="increment">Add</button>
-			<button data-q-click="decrement">Subtract</button>
+			<input type="text" data-q-input="newTodo"> <button data-q-click="addTodo">Add</button>
 		</div>
-	</div -->
 
-	<div>
-		<input type="text" data-q-input="newTodo"> <button data-q-click="addTodo">Add</button>
+		<ul>
+			<li><strong>Todos</strong></li>
+			<li data-q-each="todos" data-q-text="value"></li>
+			<li><strong>Footer</strong></li>
+			<li data-q-text="newTodo"></li>
+		</ul>
+
+		<ul>
+			<li data-q-each="todos" data-q-click="clickTest" data-q-text="value"></li>
+		</ul>
+
+		<button data-q-click="shuffle">Shuffle</button>
+		<button data-q-click="remove">Remove</button>
 	</div>
-
-	<ul>
-		<li><strong>Todos</strong></li>
-		<li data-q-each="todos" data-q-text="value"></li>
-		<li><strong>Footer</strong></li>
-		<li data-q-text="newTodo"></li>
-	</ul>
-
-	<ul>
-		<li data-q-each="todos" data-q-click="clickTest" data-q-text="value"></li>
-	</ul>
-
-	<button data-q-click="shuffle">Shuffle</button>
-	<button data-q-click="remove">Remove</button>
-</div>
+</main>
 
 <script type="module">
 

@@ -15,6 +15,58 @@ main {
 	max-width: 60rem;
 	padding: var(--spacing-4);
 	margin: auto;
+	margin-top: var(--spacing-12);
+}
+
+nav {
+	background-color: var(--secondary-bg);
+	padding: var(--spacing-2) var(--spacing-4);
+	border-bottom: var(--border);
+	box-shadow: var(--shadow-sm);
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+
+	details {
+		position: relative;
+		display: inline-block;
+
+		summary {
+			display: inline-block;
+			padding: var(--spacing-2);
+			cursor: pointer;
+
+			em {
+				font-size: var(--font-2xl);
+				color: var(--orange);
+			}
+		}
+
+		ul {
+			position: absolute;
+			color: var(--secondary-fg);
+			background-color: var(--secondary-bg);
+			border: var(--border);
+			left: 0;
+			box-shadow: var(--shadow-md);
+
+			a {
+				text-decoration: none;
+				display: block;
+				padding: var(--spacing-1) var(--spacing-2);
+				color: var(--primary-fg);
+				transition:
+					color var(--transition-duration),
+					background-color var(--transition-duration);
+
+				&:hover {
+					color: var(--tertiary-fg);
+					background-color: var(--tertiary-bg);
+				}
+			}
+		}
+	}
 }
 
 aside, form, dl {
@@ -24,6 +76,7 @@ aside, form, dl {
 	background-color: var(--secondary-bg);
 	color: var(--secondary-fg);
 	border: var(--border);
+	box-shadow: var(--shadow-sm);
 }
 
 pre {
@@ -37,4 +90,20 @@ pre {
 dt {
 	color: var(--highlight-fg);
 	font-weight: bold;
+}
+
+button {
+	color: var(--button-fg);
+	background-color: var(--button-bg);
+	padding: var(--spacing-1) var(--spacing-2);
+	border-radius: var(--spacing-1);
+	border: var(--border);
+	transition:
+		color var(--transition-duration),
+		background-color var(--transition-duration);
+
+	&:hover {
+		color: var(--button-hover-fg);
+		background-color: var(--button-hover-bg);
+	}
 }
