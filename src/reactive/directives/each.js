@@ -1,6 +1,5 @@
 
 import { createId } from '../../utils/string.js'
-import { notNull } from '../../utils/assert.js'
 import { logger } from '../config.js'
 import { directives } from '../directives.js'
 
@@ -20,21 +19,25 @@ class EachComponent extends Emittable {
 	}
 }
 
+/**
+ * The key used to match a list item to the node rendered for it. Items from a
+ * signals List have a stable `_id`; anything else (scalars, plain objects) is
+ * matched by identity.
+ */
+const keyOf = value => value?._id ?? value
+
+const valuesOf = context => context.value?.valueOf() ?? []
+
 const createNode = (context, base, value, ref) => {
 	logger().log(`each (directive): ${ ref } building`, value, context)
 
 	const clone = base.cloneNode(true)
-
-	clone.setAttribute('data-current', JSON.stringify(value))
-	clone.setAttribute('data-ref', ref)
 
 	// create scope from value or by cloning from the component
 	//const newScope = 'clone' in context.scope ? context.scope.clone(value) : value
 	const newScope = new EachComponent(clone, value, context.loopProperty, )
 	// TODO I don't think value is ever used...
 	// TODO wait a minute, this is the cause behind having to add on: () => {} noop functions in TOR
-
-	console.log(newScope)
 
 	logger().log(`each (directive): ${ ref } creating new scope`, newScope)
 
@@ -43,82 +46,76 @@ const createNode = (context, base, value, ref) => {
 	return clone
 }
 
+const createEntry = (context, base, value, ref) => ({
+	key: keyOf(value),
+	value,
+	node: createNode(context, base, value, ref),
+})
+
 // TODO this needs to be able to handle lists of scalars as well as lists of objects
 // e.g. l = [1, 2, 3] <li data-q-each="list" data-q-text="."></li>
 // but this would be better handled as <li data-q-each="item in list" data-q-text="item"></li>
 export const each = (context) => {
 	const ref = `each-${ createId(10) }`
-	const initialValues = context.value.valueOf() ?? context.value ?? []
-	const parent = context.node.parentNode
 	const base = context.node.cloneNode(true)
-	const insertionPoint = context.node.previousElementSibling
 
-	console.log(context.property, context.value, context.value.valueOf())
+	// a comment node marks where the list lives in the DOM, so items can always
+	// be inserted in the right place, even when the list is empty
+	const anchor = document.createComment(` each: ${ context.property } `)
 
-	logger().log(`each (directive): ${ ref } building`, context, parent, initialValues)
+	// the entries currently rendered, in DOM order
+	let rendered = valuesOf(context).map(value => createEntry(context, base, value, ref))
 
-	// clone nodes
-	const nodeList = initialValues.map(value => createNode(context, base, value, ref))
+	logger().log(`each (directive): ${ ref } building`, context, rendered)
 
-	context.node.replaceWith(...nodeList)
-
-	console.log('THIS', context.property, context.scope)
-	console.log('registering change', `change:${context.property}`)
+	context.node.replaceWith(anchor, ...rendered.map(({ node }) => node))
 
 	context.on(() => {
-		const values = context.value.all
-		console.log('each change handler', values)
+		const values = valuesOf(context)
 
-		logger().log(`each (directive): ${ ref } rebuilding`, context, parent, values)
+		logger().log(`each (directive): ${ ref } rebuilding`, context, values)
 
-		// get a list of nodes which belong to this each
-		const affectedNodes = Array.from(parent.querySelectorAll(`*[data-ref=${ref}]`))
-		let lastNode = insertionPoint
+		// group the existing entries by key; a key can appear more than once
+		// in a list of scalars, so each key holds a queue of entries
+		const available = new Map()
 
-		values.forEach((value, index) => {
-			// ignore a node if it already exists
-			if(affectedNodes[index]) {
-				const currentValue = JSON.stringify(value)
-				const cachedValue = affectedNodes[index].getAttribute('data-current')
+		rendered.forEach(entry => {
+			const entries = available.get(entry.key) ?? []
 
-				if(cachedValue === currentValue) {
-					logger().log(`each (directive): ${ ref } rebuilding ${ index } — matched value skipping`)
-					lastNode = affectedNodes[index]
-				}
-				else {
-					logger().log(`each (directive): ${ ref } rebuilding ${ index } — different value replacing`)
-					const clone = createNode(context, base, value, ref)
-
-					affectedNodes[index].replaceWith(clone)
-					lastNode = clone
-				}
-			}
-			else {
-				logger().log(`each (directive): ${ ref } rebuilding ${ index } — new value creating`)
-
-				const clone = createNode(context, base, value, ref)
-
-				if(notNull(lastNode)) {
-					// insert the clone after the last affected node if it exists
-					lastNode.insertAdjacentElement('afterend', clone)
-				}
-				else {
-					// otherwise append to the parent
-					parent.appendChild(clone)
-				}
-
-				lastNode = clone
-			}
+			entries.push(entry)
+			available.set(entry.key, entries)
 		})
 
-		// remove any additional nodes
-		if(values.length < affectedNodes.length) {
-			logger().log(`each (directive): ${ ref } rebuilding — removing ${ affectedNodes.length - values.length } node(s)`)
+		let lastNode = anchor
 
-			for(let i = affectedNodes.length - 1, len = values.length; i >= len; --i) {
-				affectedNodes[i].remove()
+		rendered = values.map(value => {
+			const key = keyOf(value)
+			let entry = available.get(key)?.shift()
+
+			if(entry && entry.value !== value) {
+				// same item but its data has been replaced, so rebuild its node
+				logger().log(`each (directive): ${ ref } rebuilding '${ key }' — changed value replacing`)
+
+				entry.node.remove()
+				entry = null
 			}
-		}
+
+			if(!entry) {
+				entry = createEntry(context, base, value, ref)
+			}
+
+			// only touch the DOM if the node isn't already in the right place
+			if(lastNode.nextSibling !== entry.node) {
+				lastNode.after(entry.node)
+			}
+
+			lastNode = entry.node
+
+			return entry
+		})
+
+		// remove nodes for items which are no longer in the list
+		available.forEach(entries => entries.forEach(({ node }) => node.remove()))
 	})
 
 	return true
