@@ -1,17 +1,20 @@
 
 import { logger } from './config.js'
-import { Emitter } from '../utils/emitter.js'
+import { model } from '../signals/index.js'
+//import { Emitter } from '../utils/emitter.js'
 import { isFunction } from '../utils/assert.js'
 
-export class Component extends Emitter {
-	//#computed = {}
+export class Component {
+	#computed = {}
 
 	constructor(node, component = {}, attributes = {}) {
-		super()
+		//super()
 
 		this.node = node
 		this.created = () => {}
 		this.mounted = () => {}
+
+		this.data = model(component.data ?? {})
 
 		// signals replace the need for all of this
 		/*this.data = new Proxy({ ...component.data }, this)

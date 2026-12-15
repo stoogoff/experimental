@@ -28,9 +28,10 @@
 	<p>Two instances of the same component.</p>
 
 	<div id="mount">
-		<!-- div data-q-component="counter">
+		<div data-q-component="counter">
 			<h2>Counter 1</h2>
-			<span data-q-text="count" data-q-class="cssClass"></span>
+			<div><code>count</code>: <span data-q-text="count" data-q-class="cssClass"></span></div>
+			<div><code>data.count</code>: <span data-q-text="data.count" data-q-class="cssClass"></span></div>
 			<div>
 				<button data-q-click="increment">Add</button>
 				<button data-q-click="decrement">Subtract</button>
@@ -38,31 +39,13 @@
 		</div>
 		<div data-q-component="counter">
 			<h2>Counter 2</h2>
-			<span data-q-text="count" data-q-class="cssClass"></span>
+			<div><code>count</code>: <span data-q-text="count" data-q-class="cssClass"></span></div>
+			<div><code>data.count</code>: <span data-q-text="data.count" data-q-class="cssClass"></span></div>
 			<div>
 				<button data-q-click="increment">Add</button>
 				<button data-q-click="decrement">Subtract</button>
 			</div>
-		</div -->
-
-		<div>
-			<input type="text" data-q-input="newTodo"> <button data-q-click="addTodo">Add</button>
 		</div>
-
-		<ul>
-			<li><strong>Todos</strong></li>
-			<li data-q-each="todos" data-q-text="value"></li>
-			<li><strong>Footer</strong></li>
-			<li data-q-text="newTodo"></li>
-		</ul>
-
-		<ul>
-			<li data-q-each="todos" data-q-click="clickTest" data-q-text="value"></li>
-		</ul>
-
-		<button data-q-click="shuffle">Shuffle</button>
-		<button data-q-click="remove">Remove</button>
-	</div>
 </main>
 
 <script type="module">
@@ -75,35 +58,7 @@ import Counter from './components/counter.js'
 //setLogger(DIRECTIVES_LOG_KEY, ConsoleLogger, LOG_LEVEL_INFO)
 
 directives.registerComponent('counter', Counter)
-directives.load(document.getElementById('mount'), {
-	data: {
-		newTodo: '',
-		todos: [
-			{ value: 'One'},
-			{ value: 'Two'},
-			{ value: 'Three'},
-		],
-	},
-
-	clickTest(evt, context) {
-		console.log(context.scope.data.value)
-	},
-
-	shuffle() {
-		this.data.todos = shuffle(this.data.todos)
-	},
-
-	remove() {
-		this.data.todos = tail(tail(this.data.todos))
-	},
-
-	addTodo() {
-		console.log(this.data.todos)
-		this.data.todos = [...this.data.todos, { value: this.data.newTodo }]
-		this.data.newTodo = ''
-		console.log(this.data.todos)
-	}
-})
+directives.load(document.getElementById('mount'))
 
 </script>
 
