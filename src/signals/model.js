@@ -1,5 +1,5 @@
 
-import { Signal } from './signal.js'
+import { signal } from './signal.js'
 import { ChangeEvent, PropertyEvent } from './events.js'
 
 export class Model extends EventTarget {
@@ -7,7 +7,7 @@ export class Model extends EventTarget {
 		super()
 
 		Object.keys(data).forEach(prop => {
-			this[prop] = new Signal(data[prop])
+			this[prop] = signal(data[prop])
 			this[prop].on(({ detail }) => {
 				this.dispatchEvent(new ChangeEvent(this))
 				this.dispatchEvent(new PropertyEvent(prop, detail.value))

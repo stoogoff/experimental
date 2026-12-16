@@ -52,37 +52,28 @@
 	--terracotta: rgb(139,93,75);
 	--orange: rgb(155,91,67);
 
-	/* Light mode */
-	/*--page-bg: var(--bone);
-	--card-bg: var(--bone-light);
-	--card-aside-bg: var(--peach);
-	--code-chip-bg: var(--chip);
-	--text-fg: var(--ink);
-	--text-on-aside-fg: var(--ink-raised);
-	--eyebrow-fg: var(--terracotta);
-
-	/* Dark mode */
-	/*--inverse-bg: var(--ink);
-	--inverse-fg: var(--mist);
-	--inverse-heading-fg: var(--bone);
-	--inverse-muted-fg: var(--mist-muted);
-	--inverse-accent-fg: var(--orange);*/
+	--border: 1px solid rgba(0,0,0,0.1);
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
 		--primary-bg: var(--ink);
-		--primary-fg: var(--mist);
-		--secondary-bg: var(--bone-light);
-		--secondary-fg: var(--ink);
-		--tertiary-bg: var(--peach);
-		--tertiary-fg: var(--ink-raised);
+		--primary-fg: var(--bone);
+		--secondary-bg: var(--ink-raised);
+		--secondary-fg: var(--bone-light);
+		--tertiary-bg: var(--mist);
+		--tertiary-fg: var(--mist-muted);
+		--highlight-fg: var(--terracotta);
+		--button-bg: var(--ink);
+		--button-fg: var(--bone);
+		--button-hover-bg: rgb(20,20,20);
+		--button-hover-fg: var(--bone-light);
+		--menu-fg: var(--peach);
 	}
 }
 
 @media (prefers-color-scheme: light) {
 	:root {
-		--border: 1px solid rgba(0,0,0,0.1);
 		--primary-bg: var(--bone);
 		--primary-fg: var(--ink);
 		--secondary-bg: var(--bone-light);
@@ -94,5 +85,6 @@
 		--button-fg: var(--bone);
 		--button-hover-bg: var(--ink-raised);
 		--button-hover-fg: var(--bone-light);
+		--menu-fg: var(--orange);
 	}
 }

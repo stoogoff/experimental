@@ -7,7 +7,7 @@ export const component = (context) => {
 	logger().info(`component (directive): loading component '${ context.property }'`, context.scope)
 
 	const component = directives.getComponent(context.property)
-	const newComponent = new Component(context.node, component, context.scope.data)
+	const newComponent = new Component(context.node, component, context.scope)
 
 	directives.loadDirectivesForNode(context.node, newComponent)
 

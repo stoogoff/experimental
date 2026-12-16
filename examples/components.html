@@ -1,10 +1,33 @@
-<!DOCTYPE html>
+	<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Experimental: Components</title>
 <link rel="stylesheet" href="css/styles.css" />
+<style>
+.red {
+	background-color: red !important;
+	padding: 0.5rem;
+	display: inline-block;
+	margin: 0.5rem 0;
+	border-radius: 0.1rem;
+}
+.green {
+	background-color: green !important;
+	padding: 0.5rem;
+	display: inline-block;
+	margin: 0.5rem 0;
+	border-radius: 0.1rem;
+}
+.blue {
+	background-color: blue !important;
+	padding: 0.5rem;
+	display: inline-block;
+	margin: 0.5rem 0;
+	border-radius: 0.1rem;
+}
+</style>
 </head>
 <body>
 
@@ -25,40 +48,99 @@
 <main>
 	<h1>Components</h1>
 
-	<p>Two instances of the same component.</p>
+	<p>Components make it simple to reuse code. Below are two instances of the <code>counter</code> component.</p>
 
 	<div id="mount">
-		<div data-q-component="counter">
+		<aside data-q-component="counter">
 			<h2>Counter 1</h2>
-			<div><code>count</code>: <span data-q-text="count" data-q-class="cssClass"></span></div>
-			<div><code>data.count</code>: <span data-q-text="data.count" data-q-class="cssClass"></span></div>
+			<div data-q-text="parent.data.name"></div>
+			<div data-q-text="data.count" data-q-class="computed.cssClass"></div>
 			<div>
 				<button data-q-click="increment">Add</button>
 				<button data-q-click="decrement">Subtract</button>
+				<button data-q-click="parent.click">Rename</button>
 			</div>
-		</div>
-		<div data-q-component="counter">
+		</aside>
+		<aside data-q-component="counter">
 			<h2>Counter 2</h2>
-			<div><code>count</code>: <span data-q-text="count" data-q-class="cssClass"></span></div>
-			<div><code>data.count</code>: <span data-q-text="data.count" data-q-class="cssClass"></span></div>
+			<div data-q-text="data.count" data-q-class="computed.cssClass"></div>
 			<div>
 				<button data-q-click="increment">Add</button>
 				<button data-q-click="decrement">Subtract</button>
 			</div>
-		</div>
+		</aside>
+	</div>
+
+	<p>The Javascript to set this up looks like this:</p>
+
+	<pre><code>import { directives } from '../src/reactive/index.js'
+import Counter from './components/counter.js'
+
+directives.registerComponent('counter', Counter)
+directives.load(document.getElementById('mount'))</code></pre>
+
+	<p>The Javascript component code looks like this:</p>
+
+	<pre><code>export default {
+	// becomes a model instance
+	// accessible as data.count OR data.count.value
+	data: {
+		count: 0,
+	},
+
+	// becomes a computed(fn, [data]) where fn is bound to the component
+	// accessible as computed.cssClass
+	// the single arg is this.data
+	computed: {
+		cssClass(_model) {
+			if(this.data.count.value === 0) return 'blue'
+
+			return this.data.count.value > 0 ? 'green' : 'red' 
+		}
+	},
+
+	// any functions are available to events
+	// they receive the Javascript event instance and the current context as args
+	increment(_evt, _context) {
+		this.data.count.value++
+	},
+
+	decrement(_evt, _context) {
+		this.data.count.value--
+	},
+}</code></pre>
+
+	<p>The HTML for this component looks like this:</p>
+
+	<pre><code>&lt;aside data-q-component="counter">
+	&lt;h2>Counter 1&lt;/h2>
+	&lt;div data-q-text="data.count" data-q-class="computed.cssClass">&lt;/div>
+	&lt;div>
+		&lt;button data-q-click="increment">Add&lt;/button>
+		&lt;button data-q-click="decrement">Subtract&lt;/button>
+	&lt;/div>
+&lt;/aside></code></pre>
 </main>
 
 <script type="module">
 
-import { directives, DIRECTIVES_LOG_KEY } from '../src/reactive/index.js'
-import { setLogger, ConsoleLogger, LOG_LEVEL_INFO } from '../src/utils/logger.js'
-import { shuffle, tail } from '../src/utils/list.js'
+import { directives } from '../src/reactive/index.js'
 import Counter from './components/counter.js'
 
-//setLogger(DIRECTIVES_LOG_KEY, ConsoleLogger, LOG_LEVEL_INFO)
-
 directives.registerComponent('counter', Counter)
-directives.load(document.getElementById('mount'))
+directives.load(document.getElementById('mount'), {
+	// this works in the counter as parent.data.name
+	data: {
+		name: 'Stoo'
+	},
+
+	// this fails as the function gets bound to the child scope
+	// not to its own scope 
+	click(evt, context) {
+		console.log(this, context)
+		this.data.name.value = 'Rhi'
+	}
+})
 
 </script>
 

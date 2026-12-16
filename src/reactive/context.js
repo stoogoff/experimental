@@ -32,7 +32,7 @@ export class Context {
 	 * @param {} callback
 	 * @param {} stores
 	 */
-	constructor(node, property, scope, callback, stores) {
+	constructor({ node, property, scope, callback, stores }) {
 		throwIfNull(node, 'node')
 		throwIfNull(property, 'property')
 		throwIfNull(scope, 'scope')

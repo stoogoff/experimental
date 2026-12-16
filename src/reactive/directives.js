@@ -155,13 +155,13 @@ export const directives = {
 
 			logger().info(`directives: apply attribute '${ attribute }'`, node, scope)
 
-			const context = new Context(
+			const context = new Context({
 				node,
-				node.getAttribute(prefixedAttribute),
+				property: node.getAttribute(prefixedAttribute),
 				scope,
 				callback,
-				_stores
-			)
+				stores: _stores
+			})
 
 			node.removeAttribute(prefixedAttribute)
 

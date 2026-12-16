@@ -39,7 +39,7 @@ nav {
 
 			em {
 				font-size: var(--font-2xl);
-				color: var(--orange);
+				color: var(--menu-fg);
 			}
 		}
 
