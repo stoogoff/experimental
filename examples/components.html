@@ -138,7 +138,7 @@ directives.load(document.getElementById('mount'), {
 	// not to its own scope 
 	click(evt, context) {
 		console.log(this, context)
-		this.data.name.value = 'Rhi'
+		this.data.name.value = this.data.name.value === 'Stoo' ? 'Rhi' : 'Stoo'
 	}
 })
 

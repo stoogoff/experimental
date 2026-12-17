@@ -4,10 +4,16 @@ import { computed, model } from '../signals/index.js'
 export class Component {
 	constructor(node, component, scope) {
 		this.node = node
+		this.parent = scope
+
+		// lifecycle events
 		this.created = () => {}
 		this.mounted = () => {}
 
+		// created data model
 		this.data = model(component.data ?? {})
+
+		// create computed values
 		this.computed = {}
 
 		if(component.computed) {
@@ -18,24 +24,15 @@ export class Component {
 
 		const skipProperties = ['data', 'computed']
 
+		// add methods
 		Object.keys(component).forEach(key => {
 			if(skipProperties.includes(key)) {
 				return
 			}
 
-			this[key] = component[key]
+			this[key] = component[key].bind(this)
 		})
 
-		/*
-		// TODO this needs to be replaced with a parent property
-		// components should be able to access their parent's scope
-		// rather than just dropping the parent scope into the current context
-		Object.keys(attributes).forEach(key => {
-			this.data[key] = attributes[key]
-		})*/
-		console.log('parent scope', scope)
-
-		this.parent = scope
 
 		this.created()
 	}

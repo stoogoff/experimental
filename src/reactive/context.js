@@ -207,8 +207,7 @@ export class Context {
 			return
 		}
 
-		// bind the value to the scope
-		value.call(this.#scope, evt, this)
+		value(evt, this)
 	}
 
 	on(fn) {
