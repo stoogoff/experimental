@@ -1,5 +1,6 @@
 
 import { computed, model } from '../signals/index.js'
+import { isFunction } from '../utils/assert.js'
 
 export class Component {
 	constructor(node, component, scope) {
@@ -30,9 +31,8 @@ export class Component {
 				return
 			}
 
-			this[key] = component[key].bind(this)
+			this[key] = isFunction(component[key]) ? component[key].bind(this) : component[key]
 		})
-
 
 		this.created()
 	}
