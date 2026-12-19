@@ -27,11 +27,11 @@
 		</aside>
 		<aside>
 			<div data-q-component="form-field">
-				<label>Name <input type="text" data-q-input="parent.data.name" /></label>
+				<label>Name <input type="text" data-q-input="parent.data.name" data-q-keyup="update" /></label>
 				<div class="error" data-q-if="computed.hasError">This field is required.</div>
 			</div>
 			<div data-q-component="form-field">
-				<label>Family Name <input type="text" data-q-input="parent.data.familyName" /></label>
+				<label>Family Name <input type="text" data-q-input="parent.data.familyName" data-q-keyup="update" /></label>
 				<div class="error" data-q-if="computed.hasError">This field is required.</div>
 			</div>
 		</aside>
@@ -42,19 +42,7 @@
 <script type="module">
 
 import { directives } from '../src/reactive/index.js'
-
-const FormField = {
-	data: {
-		input: 'Hello',
-	},
-
-	computed: {
-		hasError() {
-			console.log('hasError', this.data.input.value, this.data.input.value === '')
-			return this.data.input.value === ''
-		},
-	},
-}
+import FormField from './components/form-field.js'
 
 directives.registerComponent('form-field', FormField)
 directives.load(document.getElementById('mount'), {
