@@ -8,19 +8,7 @@
 </head>
 <body>
 
-<nav>
-	<details>
-		<summary><em>q</em></summary>
-		<ul role="list">
-			<li><a href="/examples/">Home</a></li>
-			<li><a href="/examples/basic.html">Basic</a></li>
-			<li><a href="/examples/signals.html">Signals</a></li>
-			<li><a href="/examples/computed.html">Computed</a></li>
-			<li><a href="/examples/models.html">Models</a></li>
-			<li><a href="/examples/components.html">Components</a></li>
-		</ul>
-	</details>
-</nav>
+<nav data-q-url="./menu.tpl.html"></nav>
 
 <main>
 	<h1>Signals</h1>
@@ -93,6 +81,8 @@ directives.load(document.getElementById('mount'), {
 		this.planet.value = context.node.innerText
 	},
 })
+
+directives.load(document.querySelector('nav'))
 
 </script>
 

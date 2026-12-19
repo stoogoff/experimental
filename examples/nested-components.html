@@ -1,0 +1,78 @@
+	<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experimental: Nested Components</title>
+<link rel="stylesheet" href="css/styles.css" />
+<style>
+.error {
+	color: red !important;
+	margin: 0.5rem 0 1rem 0;
+}
+</style>
+</head>
+<body>
+
+<nav data-q-url="./menu.tpl.html"></nav>
+
+<main>
+	<h1>Nested Components</h1>
+
+	<p>Nested components operate without interacting with each other but do have a reference to their <code>parent</code> component. A root component can also be provided whi</p>
+
+	<div id="mount">
+		<aside>
+			<p>Hello <strong data-q-text="computed.fullName"></strong></p>
+		</aside>
+		<aside>
+			<div data-q-component="form-field">
+				<label>Name <input type="text" data-q-input="parent.data.name" /></label>
+				<div class="error" data-q-if="computed.hasError">This field is required.</div>
+			</div>
+			<div data-q-component="form-field">
+				<label>Family Name <input type="text" data-q-input="parent.data.familyName" /></label>
+				<div class="error" data-q-if="computed.hasError">This field is required.</div>
+			</div>
+		</aside>
+	</div>
+
+</main>
+
+<script type="module">
+
+import { directives } from '../src/reactive/index.js'
+
+const FormField = {
+	data: {
+		input: 'Hello',
+	},
+
+	computed: {
+		hasError() {
+			console.log('hasError', this.data.input.value, this.data.input.value === '')
+			return this.data.input.value === ''
+		},
+	},
+}
+
+directives.registerComponent('form-field', FormField)
+directives.load(document.getElementById('mount'), {
+	data: {
+		name: 'Stoo',
+		familyName: 'Goff',
+	},
+
+	computed: {
+		fullName() {
+			return `${this.data.name.value} ${this.data.familyName.value}`
+		},
+	},
+})
+
+directives.load(document.querySelector('nav'))
+
+</script>
+
+</body>
+</html>

@@ -8,19 +8,7 @@
 </head>
 <body>
 
-<nav>
-	<details>
-		<summary><em>q</em></summary>
-		<ul role="list">
-			<li><a href="/examples/">Home</a></li>
-			<li><a href="/examples/basic.html">Basic</a></li>
-			<li><a href="/examples/signals.html">Signals</a></li>
-			<li><a href="/examples/computed.html">Computed</a></li>
-			<li><a href="/examples/models.html">Models</a></li>
-			<li><a href="/examples/components.html">Components</a></li>
-		</ul>
-	</details>
-</nav>
+<nav data-q-url="./menu.tpl.html"></nav>
 
 <main>
 	<h1>Models</h1>
@@ -93,8 +81,8 @@ directives.load(document.getElementById('mount'), {
 		<dd>Any property provided to the <code>model</code> function is converted to a signal and used as a property of the model. Setting a new value on a property fires a <code>ChangeEvent</code> event for the model and a <code>PropertyEvent</code> for the speccific property which changed.</dd>
 
 		<dt>on(fn) <em>(function, property = undefined)</em></dt>
-		<dd>Provide a function (<code>fn</code>) which subscribes to any changes to the model. If <code>property</code> is provided, subscribe solely to changes to that property. Returns a function which removes the subscription when called.</dl>
-	</dd>
+		<dd>Provide a function (<code>fn</code>) which subscribes to any changes to the model. If <code>property</code> is provided, subscribe solely to changes to that property. Returns a function which removes the subscription when called.</dd>
+	</dl>
 </main>
 
 <script type="module">
@@ -127,6 +115,8 @@ directives.load(document.getElementById('mount'), {
 		}
 	},
 })
+
+directives.load(document.querySelector('nav'))
 
 </script>
 

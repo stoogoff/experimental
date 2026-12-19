@@ -31,19 +31,7 @@
 </head>
 <body>
 
-<nav>
-	<details>
-		<summary><em>q</em></summary>
-		<ul role="list">
-			<li><a href="/examples/">Home</a></li>
-			<li><a href="/examples/basic.html">Basic</a></li>
-			<li><a href="/examples/signals.html">Signals</a></li>
-			<li><a href="/examples/computed.html">Computed</a></li>
-			<li><a href="/examples/models.html">Models</a></li>
-			<li><a href="/examples/components.html">Components</a></li>
-		</ul>
-	</details>
-</nav>
+<nav data-q-url="./menu.tpl.html"></nav>
 
 <main>
 	<h1>Components</h1>
@@ -53,12 +41,10 @@
 	<div id="mount">
 		<aside data-q-component="counter">
 			<h2>Counter 1</h2>
-			<div data-q-text="parent.data.name"></div>
 			<div data-q-text="data.count" data-q-class="computed.cssClass"></div>
 			<div>
 				<button data-q-click="increment">Add</button>
 				<button data-q-click="decrement">Subtract</button>
-				<button data-q-click="parent.click">Rename</button>
 			</div>
 		</aside>
 		<aside data-q-component="counter">
@@ -71,7 +57,7 @@
 		</aside>
 	</div>
 
-	<p>The Javascript to set this up looks like this:</p>
+	<p>Components have a single declaration but function independently from each other. They are registered on the <code>directives</code> object then loaded through the <code>data-q-component</code> directive. The Javascript to set this up looks like this:</p>
 
 	<pre><code>import { directives } from '../src/reactive/index.js'
 import Counter from './components/counter.js'
@@ -110,6 +96,8 @@ directives.load(document.getElementById('mount'))</code></pre>
 	},
 }</code></pre>
 
+	<p>The <code>data</code> property of the component is automatically converted to a model instance, while each key of the <code>computed</code> property is converted to a <code>computed</code> instance which watches for changes on the <code>data</code> model.</p>
+
 	<p>The HTML for this component looks like this:</p>
 
 	<pre><code>&lt;aside data-q-component="counter">
@@ -128,19 +116,8 @@ import { directives } from '../src/reactive/index.js'
 import Counter from './components/counter.js'
 
 directives.registerComponent('counter', Counter)
-directives.load(document.getElementById('mount'), {
-	// this works in the counter as parent.data.name
-	data: {
-		name: 'Stoo'
-	},
-
-	// this fails as the function gets bound to the child scope
-	// not to its own scope 
-	click(evt, context) {
-		console.log(this, context)
-		this.data.name.value = this.data.name.value === 'Stoo' ? 'Rhi' : 'Stoo'
-	}
-})
+directives.load(document.getElementById('mount'))
+directives.load(document.querySelector('nav'))
 
 </script>
 

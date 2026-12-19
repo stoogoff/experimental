@@ -14,6 +14,14 @@ export class Computed extends Signal {
 			}
 		}
 	}
+
+	valueOf() {
+		return this.value
+	}
+
+	toString() {
+		return super.toString()
+	}
 }
 
 export const computed = (fn, dependencies) => new Computed(fn, dependencies)
