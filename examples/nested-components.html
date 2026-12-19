@@ -19,15 +19,36 @@
 <main>
 	<h1>Nested Components</h1>
 
-	<p>Nested components operate without interacting with each other but do have a reference to their <code>parent</code> component. A root component can also be provided whi</p>
+	<p>Nested components operate without interacting with each other but do have a reference to their <code>parent</code> component. A root component can also be provided as part of the initial call to load.</p>
 
 	<div id="mount">
 		<aside>
-			<p>Hello <strong data-q-text="computed.fullName"></strong></p>
+			<h2>1. Root Component</h2>
+			<p>Hello <strong data-q-text="computed.fullName"></strong> from the root component.</p>
 		</aside>
+		<p>The <strong>Root</strong> component allows you to provide starting properties and functions. It is also the defato parent component of any first level components. The Root Component is set by providing a component object <code>load</code> method of the <code>directives</code> object. The Javascript for this example looks like this:</p>
+		<pre><code>directives.load(document.getElementById('mount'), {
+	data: {
+		name: 'Stoo',
+		middleName: 'Daniel',
+		familyName: 'Goff',
+	},
+
+	computed: {
+		fullName() {
+			return `${this.data.name} ${this.data.middleName} ${this.data.familyName}`
+		},
+	},
+})</code></pre>
+		<p>This follows all of the rules for standard components, including <code>data</code> and <code>computed</code> properties.</p>
 		<aside>
+			<h2>2. Multiple Form Field Components</h2>
 			<div data-q-component="form-field">
 				<label>Name <input type="text" data-q-input="parent.data.name" data-q-keyup="update" /></label>
+				<div class="error" data-q-if="computed.hasError">This field is required.</div>
+			</div>
+			<div data-q-component="form-field">
+				<label>Middle Name <input type="text" data-q-input="parent.data.middleName" data-q-keyup="update" /></label>
 				<div class="error" data-q-if="computed.hasError">This field is required.</div>
 			</div>
 			<div data-q-component="form-field">
@@ -35,25 +56,142 @@
 				<div class="error" data-q-if="computed.hasError">This field is required.</div>
 			</div>
 		</aside>
-	</div>
+		<p>The above inputs use the <strong>FormField</strong> component to modify the properties of the <strong>Root</strong> component. Changing the values and tabbing away from the field will update both the Root component above as well as the first Render component. The HTML for the first component looks like this:</p>
+		<pre><code>&lt;div data-q-component="form-field">
+	&lt;label>Name
+		&lt;input type="text" data-q-input="parent.data.name" data-q-keyup="update" />
+	&lt;/label>
+	&lt;div class="error" data-q-if="computed.hasError">This field is required.&lt;/div>
+&lt;/div></code></pre>
+		<p>Each FormField component uses basically the same HTML with a different label and a different property of its parent component to modify. The component manages its own data so it can display an error message if its data is empty. It’s Javascript looks like this:</p>
+		<pre><code>export default {
+	data: {
+		input: '',
+	},
 
+	mounted() {
+		const input = this.node.querySelector('input[type=text]')
+
+		this.data.input.value = input.value
+	},
+
+	computed: {
+		hasError() {
+			return this.data.input.value === ''
+		},
+	},
+
+	update(evt) {
+		this.data.input.value = evt.srcElement.value
+	},
+}</code></pre>
+		<p>The component sets its own <code>input</code> value using the <code>mounted</code> lifecycle function to read the value of the text input. The <code>update</code> function is used to set the <code>input</code> value which triggers the <code>computed.hasError</code> to update.</p>
+		<p>As the text input uses the <code>data-q-input</code> directive the parent model is updated automatically.</p>
+		<aside>
+			<h2>3. Render Component</h2>
+			<div data-q-component="render" data-q-html="computed.render"></div>
+		</aside>
+		<p>The <strong>Render</strong> component uses a <code>computed</code> property to provide its contents. This has the advantage of being able to provide the same HTML for all instances of the component, but has the disadvantage of not being able to use any <code>data-q-*</code> directives.</p>
+		<p>This example uses the parent component’s data. The Javascript for this component looks like this:</p>
+		<pre><code>export default {
+	computed: {
+		render() {
+			return `
+				&lt;h3>Render Component&lt;/h3>
+				&lt;p>This is some text about &lt;strong>${this.parent.data.name}
+				{this.parent.data.familyName}&lt;/strong> which is rendered in a
+				&lt;code>computed&lt;/code> property from the parent property values.&lt;/p>
+				&lt;p>Placing this component within a different parent component would
+				change the displayed properties.&lt;/p>
+			`
+		},
+	},
+
+	mounted() {
+		this.parent.data.on(() => this.emit())
+	},
+}</code></pre>
+		<p>To make sure its display updates when the parent data changes it uses the <code>mounted</code> lifecycle method to register for changes on the parent’s data model and calls its own <code>emit</code> method to force an update of its <code>computed</code> properties. If you change the values in the form fields above you’ll see this component updates its display.</p>
+
+		<aside data-q-component="alternate">
+			<h2>4. Render Component Wrapped</h2>
+			<div data-q-component="render" data-q-html="computed.render"></div>
+		</aside>
+		<p>This uses the same <strong>Render</strong> component as above but instead of being a descendant of the Root component it has a different component above it in the hierarchy. The Javascript for this component looks like this:</p>
+		<pre><code>directives.registerComponent('alternate', {
+	data: {
+		name: 'Jason',
+		familyName: 'Bourne',
+	},
+})</code></pre>
+
+		<aside data-q-component="timer">
+			<h2>5. Timer Component</h2>
+			<button data-q-click="start" data-q-disabled="computed.active">Start</button>
+			<button data-q-click="stop" data-q-disabled="!computed.active">Stop</button>
+			<button data-q-click="reset">Reset</button>
+			<strong data-q-text="data.count"></strong>
+		</aside>
+		<p>The <strong>Timer</strong> component is a good example of a standalone component. Its Javascript looks like this:</p>
+		<pre><code>export default {
+	data: {
+		count: 0,
+		timer: null,
+	},
+
+	computed: {
+		active() {
+			return this.data.timer.value !== null
+		}
+	},
+
+	start() {
+		if(!this.data.timer.value) {
+			this.data.timer.value = setInterval(() => this.data.count.value++, 1000)
+		}
+	},
+
+	stop() {
+		if(this.data.timer.value) {
+			clearInterval(this.data.timer.value)
+			this.data.timer.value = null
+		}
+	},
+
+	reset() {
+		this.stop()
+		this.data.count.value = 0
+	},
+}</code></pre>
+	</div>
 </main>
 
 <script type="module">
 
 import { directives } from '../src/reactive/index.js'
 import FormField from './components/form-field.js'
+import Render from './components/render.js'
+import Timer from './components/timer.js'
 
+directives.registerComponent('timer', Timer)
+directives.registerComponent('render', Render)
 directives.registerComponent('form-field', FormField)
+directives.registerComponent('alternate', {
+	data: {
+		name: 'Jason',
+		familyName: 'Bourne',
+	},
+})
 directives.load(document.getElementById('mount'), {
 	data: {
 		name: 'Stoo',
+		middleName: 'Daniel',
 		familyName: 'Goff',
 	},
 
 	computed: {
 		fullName() {
-			return `${this.data.name.value} ${this.data.familyName.value}`
+			return `${this.data.name} ${this.data.middleName} ${this.data.familyName}`
 		},
 	},
 })

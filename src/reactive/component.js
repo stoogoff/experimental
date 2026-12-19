@@ -1,5 +1,5 @@
 
-import { computed, model } from '../signals/index.js'
+import { computed, model, ChangeEvent } from '../signals/index.js'
 import { isFunction } from '../utils/assert.js'
 
 export class Component {
@@ -23,7 +23,7 @@ export class Component {
 			})
 		}
 
-		const skipProperties = ['data', 'computed']
+		const skipProperties = ['data', 'computed', 'node', 'parent', 'emit']
 
 		// add methods
 		Object.keys(component).forEach(key => {
@@ -35,5 +35,9 @@ export class Component {
 		})
 
 		this.created()
+	}
+
+	emit() {
+		this.data.dispatchEvent(new ChangeEvent(this.data))
 	}
 }

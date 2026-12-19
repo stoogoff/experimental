@@ -7,25 +7,25 @@ export default {
 
 	computed: {
 		active() {
-			return this.data.timer !== null
+			return this.data.timer.value !== null
 		}
 	},
 
 	start() {
-		if(!this.data.timer) {
-			this.data.timer = setInterval(() => this.data.count++, 1000)
+		if(!this.data.timer.value) {
+			this.data.timer.value = setInterval(() => this.data.count.value++, 1000)
 		}
 	},
 
 	stop() {
-		if(this.data.timer) {
-			clearInterval(this.data.timer)
-			this.data.timer = null
+		if(this.data.timer.value) {
+			clearInterval(this.data.timer.value)
+			this.data.timer.value = null
 		}
 	},
 
 	reset() {
 		this.stop()
-		this.data.count = 0
+		this.data.count.value = 0
 	},
 }

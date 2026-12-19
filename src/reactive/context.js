@@ -234,5 +234,8 @@ export class Context {
 			console.log('registering on any signal')
 			value.on(fn)
 		}
+		else {
+			console.log('unable to register')
+		}
 	}
 }
