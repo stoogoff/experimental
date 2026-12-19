@@ -1,6 +1,6 @@
 
 import { describe, assert, MockNode } from '../../../src/test/index.js'
-import { ProxiedModel } from '../../../src/data/model.js'
+import { Model } from '../../../src/signals/index.js'
 import { Context } from '../../../src/reactive/context.js'
 import { _if, disabled, booleanDirective } from '../../../src/reactive/directives/boolean.js'
 
@@ -15,7 +15,7 @@ describe('reactive/directives/boolean', test => {
 	test.before(() => {
 		callValue = null
 		mockNode = new MockNode()
-		mockScope = new ProxiedModel({
+		mockScope = new Model({
 			property: true
 		})
 		context = new Context(mockNode, 'property', mockScope, directive)
@@ -74,7 +74,7 @@ describe('reactive/directives/boolean: !inverted', test => {
 	test.before(() => {
 		callValue = null
 		mockNode = new MockNode()
-		mockScope = new ProxiedModel({
+		mockScope = new Model({
 			property: true
 		})
 		context = new Context(mockNode, '!property', mockScope, directive)
@@ -131,7 +131,7 @@ describe('reactive/directives/boolean: disabled', test => {
 
 	test.before(() => {
 		mockNode = new MockNode()
-		mockScope = new ProxiedModel({
+		mockScope = new Model({
 			property: true
 		})
 		context = new Context(mockNode, 'property', mockScope, disabled)
@@ -168,7 +168,7 @@ describe('reactive/directives/boolean: disabled', test => {
 
 	test("doesn't update when a different model property changes", () => {
 		const mockNode = new MockNode()
-		const mockScope = new ProxiedModel({
+		const mockScope = new Model({
 			property1: true,
 			property2: false,
 		})

@@ -1,6 +1,6 @@
 
 import { describe, assert, MockNode } from '../../../src/test/index.js'
-import { ProxiedModel } from '../../../src/data/model.js'
+import { Model } from '../../../src/signals/index.js'
 import { Context } from '../../../src/reactive/context.js'
 import { text } from '../../../src/reactive/directives/text.js'
 
@@ -9,7 +9,7 @@ describe('reactive/directives/text', test => {
 
 	test.before(() => {
 		mockNode = new MockNode()
-		mockScope = new ProxiedModel({
+		mockScope = new Model({
 			property: 'Hello World'
 		})
 		context = new Context(mockNode, 'property', mockScope, text)
@@ -50,7 +50,7 @@ describe('reactive/directives/text', test => {
 
 	test("doesn't update when a different model property changes", () => {
 		const mockNode = new MockNode()
-		const mockScope = new ProxiedModel({
+		const mockScope = new Model({
 			property1: 'Hello World',
 			property2: 'Hello Venus',
 		})

@@ -1,7 +1,7 @@
 {
 	"tasks": {
 		"dev": "python3 -m http.server 9000",
-		"//dev": "cd src; python3 -m http.server 9000",
+		"test": "deno tests/index.js",
 		"build": "deno --allow-read --allow-write --allow-env ci/build.js",
 		"deploy": "deno --allow-read --allow-net --allow-env ci/deploy.js"
 	},

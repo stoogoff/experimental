@@ -1,6 +1,6 @@
 
 import { describe, assert, MockNode } from '../../../src/test/index.js'
-import { ProxiedModel } from '../../../src/data/model.js'
+import { Model } from '../../../src/signals/index.js'
 import { Context } from '../../../src/reactive/context.js'
 import { input } from '../../../src/reactive/directives/input.js'
 
@@ -10,7 +10,7 @@ describe('reactive/directives/input: text', test => {
 	test.before(() => {
 		mockNode = new MockNode()
 		mockNode.type = 'text'
-		mockScope = new ProxiedModel({
+		mockScope = new Model({
 			property: 'Hello World'
 		})
 		context = new Context(mockNode, 'property', mockScope, input)
@@ -69,7 +69,7 @@ describe('reactive/directives/input: checkbox', test => {
 	test.before(() => {
 		mockNode = new MockNode()
 		mockNode.type = 'checkbox'
-		mockScope = new ProxiedModel({
+		mockScope = new Model({
 			property: false
 		})
 		context = new Context(mockNode, 'property', mockScope, input)

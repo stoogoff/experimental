@@ -1,6 +1,6 @@
 
 import { describe, assert, MockNode } from '../../../src/test/index.js'
-import { ProxiedModel } from '../../../src/data/model.js'
+import { Model } from '../../../src/signals/index.js'
 import { Context } from '../../../src/reactive/context.js'
 import { eventHandlerDirective } from '../../../src/reactive/directives/event.js'
 
@@ -13,7 +13,7 @@ describe('reactive/directives/event', test => {
 	test.before(() => {
 		callValue = null
 		mockNode = new MockNode()
-		mockScope = new ProxiedModel({
+		mockScope = new Model({
 			callable: (evt, context) => {
 				callValue = { evt, context }
 			},

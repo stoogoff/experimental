@@ -1,5 +1,5 @@
 import { describe, assert } from '../../../src/test/index.js'
-import { ProxiedModel } from '../../../src/data/model.js'
+import { Model } from '../../../src/signals/index.js'
 import { each } from '../../../src/reactive/directives/each.js'
 
 class MockElement {
@@ -120,7 +120,7 @@ describe('reactive/directives/each: initial render', test => {
 	test('creates nodes for each item in the array', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }, { name: 'Bob' }, { name: 'Charlie' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -134,7 +134,7 @@ describe('reactive/directives/each: initial render', test => {
 	test('creates no nodes for an empty array', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -148,7 +148,7 @@ describe('reactive/directives/each: initial render', test => {
 	test('sets data-current attribute on each created node', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }, { name: 'Bob' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -163,7 +163,7 @@ describe('reactive/directives/each: initial render', test => {
 	test('sets data-ref attribute on each created node', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -177,7 +177,7 @@ describe('reactive/directives/each: initial render', test => {
 	test('handles null value as empty array', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: null,
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -192,7 +192,7 @@ describe('reactive/directives/each: adding items', test => {
 	test('adds new nodes when items are appended', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -207,7 +207,7 @@ describe('reactive/directives/each: adding items', test => {
 	test('adds nodes from an empty list', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -224,7 +224,7 @@ describe('reactive/directives/each: removing items', test => {
 	test('removes nodes when items are removed from the end', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }, { name: 'Bob' }, { name: 'Charlie' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -239,7 +239,7 @@ describe('reactive/directives/each: removing items', test => {
 	test('removes nodes when items are removed from the beginning', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }, { name: 'Bob' }, { name: 'Charlie' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -254,7 +254,7 @@ describe('reactive/directives/each: removing items', test => {
 	test('removes nodes when items are removed from the middle', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }, { name: 'Bob' }, { name: 'Charlie' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -269,7 +269,7 @@ describe('reactive/directives/each: removing items', test => {
 	test('removes all nodes when set to empty array', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }, { name: 'Bob' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -286,7 +286,7 @@ describe('reactive/directives/each: updating items', test => {
 	test('replaces node when item value changes', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }, { name: 'Bob' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -305,7 +305,7 @@ describe('reactive/directives/each: updating items', test => {
 	test('skips node when item value has not changed', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }, { name: 'Bob' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -322,7 +322,7 @@ describe('reactive/directives/each: updating items', test => {
 	test('handles simultaneous add and remove', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }, { name: 'Bob' }, { name: 'Charlie' }],
 		})
 		const context = createMockContext(node, 'items', scope)
@@ -341,7 +341,7 @@ describe('reactive/directives/each: multiple updates', test => {
 	test('handles successive updates correctly', () => {
 		const node = new MockElement('li')
 		const parent = setupParent(node)
-		const scope = new ProxiedModel({
+		const scope = new Model({
 			items: [{ name: 'Alice' }],
 		})
 		const context = createMockContext(node, 'items', scope)
