@@ -96,7 +96,7 @@
 	},
 
 	update(evt) {
-		this.data.input.value = evt.srcElement.value
+		this.data.input.value = evt.target.value
 	},
 }</code></pre>
 		<p>The component sets its own <code>input</code> value using the <code>mounted</code> lifecycle function to read the value of the text input. The <code>update</code> function is used to set the <code>input</code> value which triggers the <code>computed.hasError</code> to update.</p>

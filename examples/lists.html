@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experimental: Lists</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header><em>q</em></header>
+
+<nav data-q-url="./menu.tpl.html"></nav>
+
+<main>
+	<h1>Lists</h1>
+
+	<aside id="mount">
+		<h3>Array</h3>
+		<ul>
+			<li data-q-each="item in array" data-q-text="item"></li>
+		</ul>
+		<button data-q-click="addArray">Add</button>
+		<hr />
+		<h3>Signal List</h3>
+		<ul>
+			<li data-q-each="item in list" data-q-text="item"></li>
+		</ul>
+		<button data-q-click="addList">Add</button>
+		<button data-q-click="removeList">Remove</button>
+		<hr />
+		<h3>Object Signal List</h3>
+		<ul>
+			<li data-q-each="item in objectList">
+				<div><span>Name:</span> <strong data-q-text="item.name"></strong></div>
+				<div><span>Distance AU:</span> <strong data-q-text="item.distanceAU"></strong></div>
+			</li>
+		</ul>
+		<button data-q-click="addObjectList">Add</button>
+		<button data-q-click="removeObjectList">Remove</button>
+	</aside>
+
+</main>
+
+<script type="module">
+
+import { directives } from '../src/reactive/index.js'
+import { list } from '../src/signals/index.js'
+
+const planets = list([
+	{ name: 'Mercury', distanceAU: 0.387 },
+	{ name: 'Venus', distanceAU: 0.723 },
+	{ name: 'Venus', distanceAU: 0.728 },
+	{ name: 'Earth', distanceAU: 1 },
+	{ name: 'Mars', distanceAU: 1.5 },
+	{ name: 'Jupiter', distanceAU: 5.2 },
+])
+
+for(const p in planets) {
+	console.log(p.name)
+}
+
+console.log(planets.allByProperty('name', 'Venus'))
+console.log(planets.findByProperty('name', 'Venus'))
+
+
+directives.load(document.getElementById('mount'), {
+	array: [
+		'Mercury',
+		'Venus',
+		'Earth',
+		'Mars',
+		'Saturn',
+	],
+
+	list: list([
+		'Mercury',
+		'Venus',
+		'Earth',
+		'Mars',
+		'Saturn',
+	]),
+
+	objectList: list([
+		{ name: 'Mercury', distanceAU: 0.387 },
+		{ name: 'Venus', distanceAU: 0.723 },
+		{ name: 'Earth', distanceAU: 1 },
+		{ name: 'Mars', distanceAU: 1.5 },
+		{ name: 'Jupiter', distanceAU: 5.2 },
+	]),
+
+	addArray() {
+		this.array.push('Jupiter')
+	},
+
+	addList() {
+		this.list.add('Jupiter')
+	},
+
+	removeList() {
+		this.list.remove('Jupiter')
+	},
+
+	addObjectList() {
+		this.objectList.add({ name: 'Saturn', distanceAU: 9.6 })
+	},
+
+	removeObjectList() {
+		this.objectList.pop()
+	}
+})
+
+directives.load(document.querySelector('nav'))
+
+</script>
+
+</body>
+</html>

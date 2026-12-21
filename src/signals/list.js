@@ -1,61 +1,126 @@
 
-import { throwIfNull } from '../utils/assert.js'
+import { notNumber, isNull, throwIfNull } from '../utils/assert.js'
 import { createId } from '../utils/string.js'
 import { AddEvent, ChangeEvent, RemoveEvent } from './events.js'
 
-const mapItem = item => ({ ...item, _id: item._id ?? createId(12) })
+//const mapItem = item => ({ ...item, _id: item._id ?? createId(12) })
 
 export class List extends EventTarget {
-	#data = {}
+	#data = []
 
 	constructor(data) {
 		super()
 
-		data.map(mapItem).forEach(item => {
-			this.#data[item._id] = item
-		})
+		this.#data = data ?? []//data.map(mapItem)
 	}
 
-	get all() {
-		return Object.values(this.#data)
+	[Symbol.iterator]() {
+		let index = 0
+
+		return {
+			next: () => {
+				if(index >= this.#data.length) {
+					return { done: true }
+				}
+
+				return {
+					done: false,
+					value: this.#data[index++],
+				}
+			}
+		}
 	}
 
+	get length() {
+		return this.#data.length
+	}
+
+	// replace all items
 	set(items) {
-		items.forEach(item => {
-			const model = mapItem(item)
-
-			this.#data[model._id] = model
-		})
-
-		this.dispatchEvent(new ChangeEvent(this.all))
+		this.#data = items ?? []
+		// TODO call remove event on all existing items
+		this.dispatchEvent(new ChangeEvent(this.#data))
 	}
 
-	add(item) {
-		const model = mapItem(item)
+	// return an item by its index or all items if null
+	get(index) {
+		if(isNull(index)) {
+			return this.#data
+		}
 
-		this.#data[model._id] = model
+		if(notNumber(index)) {
+			throw new Error('index must be null or a number')
+		}
 
-		this.dispatchEvent(new AddEvent(model))
-		this.dispatchEvent(new ChangeEvent(this.all))
+		if(index >= this.#data.length) {
+			throw new Error(`index (${index}) greater than length (${this.#data.length})`)
+		}
 
-		return model
+		return this.#data[index]
 	}
 
-	remove(item) {
-		throwIfNull(item._id)
+	// returns all items with a matching property value
+	allByProperty(property, value) {
+		throwIfNull(property, 'property')
 
-		delete this.#data[item._id]
+		return this.#data.filter(item => item[property] === value)
+	}
 
-		this.dispatchEvent(new RemoveEvent(item))
-		this.dispatchEvent(new ChangeEvent(this.all))
+	findByProperty(property, value) {
+		throwIfNull(property, 'property')
+
+		return this.#data.find(item => item[property] === value)
+	}
+
+	find(fn) {
+		throwIfNull(fn, 'fn')
+
+		return this.#data.find(fn)
+	}
+
+	filter(fn) {
+		throwIfNull(fn, 'fn')
+
+		return this.#data.filter(fn)
+	}
+
+	// push an item to the end of the list and return it
+	push(item) {
+		this.#data.push(item)
+
+		this.dispatchEvent(new AddEvent(item))
+		this.dispatchEvent(new ChangeEvent(this.#data))
 
 		return item
 	}
 
-	get(id) {
-		throwIfNull(id)
+	// remove the last item and return it
+	pop() {
+		const item = this.#data.pop()
 
-		return id in this.#data ? this.#data[id] : null
+		this.dispatchEvent(new RemoveEvent(item))
+		this.dispatchEvent(new ChangeEvent(this.#data))
+
+		return item
+	}
+
+	// alias for push
+	add(item) {
+		return this.push(item)
+	}
+
+	// remove a specific item from anywhere and return it
+	remove(item) {
+		this.#data = this.#data.filter(row => item !== row)
+
+		this.dispatchEvent(new RemoveEvent(item))
+		this.dispatchEvent(new ChangeEvent(this.#data))
+
+		return item
+	}
+
+	indexOf(item) {
+		return this.#data.indexOf(item)
 	}
 
 	on(fn, eventKey = ChangeEvent.EventKey) {
@@ -65,11 +130,11 @@ export class List extends EventTarget {
 	}
 
 	valueOf() {
-		return this.all
+		return this.#data
 	}
 
 	toString() {
-		return String(this.all)
+		return String(this.#data)
 	}
 }
 
