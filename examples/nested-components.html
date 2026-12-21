@@ -14,6 +14,8 @@
 </head>
 <body>
 
+<header><em>q</em></header>
+
 <nav data-q-url="./menu.tpl.html"></nav>
 
 <main>
@@ -44,25 +46,37 @@
 		<aside>
 			<h2>2. Multiple Form Field Components</h2>
 			<div data-q-component="form-field">
-				<label>Name <input type="text" data-q-input="parent.data.name" data-q-keyup="update" /></label>
+				<label>
+					<span>Name</span>
+					<input type="text" data-q-input="parent.data.name" data-q-keyup="update" />
+				</label>
 				<div class="error" data-q-if="computed.hasError">This field is required.</div>
 			</div>
 			<div data-q-component="form-field">
-				<label>Middle Name <input type="text" data-q-input="parent.data.middleName" data-q-keyup="update" /></label>
+				<label>
+					<span>Middle Name</span>
+					<input type="text" data-q-input="parent.data.middleName" data-q-keyup="update" />
+				</label>
 				<div class="error" data-q-if="computed.hasError">This field is required.</div>
 			</div>
 			<div data-q-component="form-field">
-				<label>Family Name <input type="text" data-q-input="parent.data.familyName" data-q-keyup="update" /></label>
+				<label>
+					<span>Family Name</span>
+					<input type="text" data-q-input="parent.data.familyName" data-q-keyup="update" />
+				</label>
 				<div class="error" data-q-if="computed.hasError">This field is required.</div>
 			</div>
 		</aside>
 		<p>The above inputs use the <strong>FormField</strong> component to modify the properties of the <strong>Root</strong> component. Changing the values and tabbing away from the field will update both the Root component above as well as the first Render component. The HTML for the first component looks like this:</p>
+
 		<pre><code>&lt;div data-q-component="form-field">
-	&lt;label>Name
+	&lt;label>
+		&lt;span>Name&lt;/span>
 		&lt;input type="text" data-q-input="parent.data.name" data-q-keyup="update" />
 	&lt;/label>
 	&lt;div class="error" data-q-if="computed.hasError">This field is required.&lt;/div>
 &lt;/div></code></pre>
+
 		<p>Each FormField component uses basically the same HTML with a different label and a different property of its parent component to modify. The component manages its own data so it can display an error message if its data is empty. It’s Javascript looks like this:</p>
 		<pre><code>export default {
 	data: {

@@ -8,6 +8,8 @@
 </head>
 <body>
 
+<header><em>q</em></header>
+
 <nav data-q-url="./menu.tpl.html"></nav>
 
 <main>
@@ -18,12 +20,12 @@
 	<aside id="mount">
 		<p>Planet name: <strong data-q-text="planet.name"></strong></p>
 		<p>Distance from the sun (AU): <strong data-q-text="planet.distanceAU"></strong></p>
-		<div>
-			<button data-q-click="change">Mercury</button>
-			<button data-q-click="change">Venus</button>
-			<button data-q-click="change">Earth</button>
-			<button data-q-click="change">Mars</button>
-			<button data-q-click="change">Saturn</button>
+		<div data-q-click="change">
+			<button>Mercury</button>
+			<button>Venus</button>
+			<button>Earth</button>
+			<button>Mars</button>
+			<button>Saturn</button>
 		</div>
 	</aside>
 
@@ -47,12 +49,12 @@ directives.load(document.getElementById('mount'), {
 		distanceAU: 1,
 	}),
 
-	change(_evt, context) {
-		const name = context.node.innerText
+	change(evt, _context) {
+		const name = evt.srcElement.innerText
 		const distance = planets[name] ?? null
 
 		if(notNull(distance)) {
-			this.planet.name.value = context.node.innerText
+			this.planet.name.value = name
 			this.planet.distanceAU.value = distance
 		}
 	},
@@ -63,12 +65,12 @@ directives.load(document.getElementById('mount'), {
 	<pre><code>&lt;div id="mount"&gt;
 	&lt;p&gt;Planet name: &lt;strong data-q-text="planet.name"&gt;&lt;/strong&gt;&lt;/p&gt;
 	&lt;p&gt;Distance from the sun (AU): &lt;strong data-q-text="planet.distanceAU"&gt;&lt;/strong&gt;&lt;/p&gt;
-	&lt;div&gt;
-		&lt;button data-q-click="change"&gt;Mercury&lt;/button&gt;
-		&lt;button data-q-click="change"&gt;Venus&lt;/button&gt;
-		&lt;button data-q-click="change"&gt;Earth&lt;/button&gt;
-		&lt;button data-q-click="change"&gt;Mars&lt;/button&gt;
-		&lt;button data-q-click="change"&gt;Saturn&lt;/button&gt;
+	&lt;div data-q-click="change"&gt;
+		&lt;button&gt;Mercury&lt;/button&gt;
+		&lt;button&gt;Venus&lt;/button&gt;
+		&lt;button&gt;Earth&lt;/button&gt;
+		&lt;button&gt;Mars&lt;/button&gt;
+		&lt;button&gt;Saturn&lt;/button&gt;
 	&lt;/div&gt;
 &lt;/div&gt;</code></pre>
 
@@ -105,12 +107,12 @@ directives.load(document.getElementById('mount'), {
 		distanceAU: 1,
 	}),
 
-	change(_evt, context) {
-		const name = context.node.innerText
+	change(evt, _context) {
+		const name = evt.srcElement.innerText
 		const distance = planets[name] ?? null
 
 		if(notNull(distance)) {
-			this.planet.name.value = context.node.innerText
+			this.planet.name.value = name
 			this.planet.distanceAU.value = distance
 		}
 	},

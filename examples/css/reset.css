@@ -18,9 +18,9 @@
 		margin: 0;
 	}
 
-	h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd {
+	/*h1, h2, h3, h4, h5, h6, figure, blockquote, dl, dd {
 		margin-block-end: 0;
-	}
+	}*/
 
 	ul[role="list"], ol[role="list"] {
 		list-style: none;

@@ -4,7 +4,7 @@
 
 /* Common tags */
 body {
-	font: 13pt/18pt sans-serif;
+	font: var(--font-lg)/18pt sans-serif;
 	color: var(--primary-fg);
 	background-color: var(--primary-bg);
 	width: 100vw;
@@ -18,8 +18,8 @@ main {
 	margin-top: var(--spacing-12);
 }
 
-nav {
-	background-color: var(--secondary-bg);
+header {
+	background-color: rgb(from var(--secondary-bg) r g b / 0.9);
 	padding: var(--spacing-2) var(--spacing-4);
 	border-bottom: var(--border);
 	box-shadow: var(--shadow-sm);
@@ -28,43 +28,41 @@ nav {
 	left: 0;
 	right: 0;
 
-	details {
-		position: relative;
-		display: inline-block;
+	em {
+		font-size: var(--font-2xl);
+		color: var(--menu-fg);
+	}
+}
 
-		summary {
-			display: inline-block;
-			padding: var(--spacing-2);
-			cursor: pointer;
+nav ul {
+	margin-left: var(--spacing-4);
+	min-width: 200px;
+	position: fixed;
+	top: var(--spacing-16);
 
-			em {
-				font-size: var(--font-2xl);
-				color: var(--menu-fg);
-			}
-		}
+	span {
+		text-transform: uppercase;
+		display: block;
+		padding: var(--spacing-2);
+		color: rgb(from var(--secondary-fg) r g b / 0.7);
+		font-size: var(--font-sm);
+		margin-top: var(--spacing-2);
+		border-top: var(--border);
+		letter-spacing: 0.05rem;
+	}
 
-		ul {
-			position: absolute;
-			color: var(--secondary-fg);
-			background-color: var(--secondary-bg);
-			border: var(--border);
-			left: 0;
-			box-shadow: var(--shadow-md);
+	a {
+		text-decoration: none;
+		display: block;
+		padding: var(--spacing-1) var(--spacing-2);
+		color: var(--primary-fg);
+		transition:
+			color var(--transition-duration),
+			background-color var(--transition-duration);
 
-			a {
-				text-decoration: none;
-				display: block;
-				padding: var(--spacing-1) var(--spacing-2);
-				color: var(--primary-fg);
-				transition:
-					color var(--transition-duration),
-					background-color var(--transition-duration);
-
-				&:hover {
-					color: var(--tertiary-fg);
-					background-color: var(--tertiary-bg);
-				}
-			}
+		&:hover {
+			color: var(--tertiary-fg);
+			background-color: var(--tertiary-bg);
 		}
 	}
 }
@@ -77,6 +75,10 @@ aside, form, dl {
 	color: var(--secondary-fg);
 	border: var(--border);
 	box-shadow: var(--shadow-sm);
+
+	*:first-child {
+		margin-top: 0;
+	}
 }
 
 pre {
@@ -85,6 +87,8 @@ pre {
 	padding: var(--spacing-4);
 	background-color: var(--tertiary-bg);
 	color: var(--tertiary-fg);
+	width: 100%;
+	overflow-x: auto;
 }
 
 dt {
@@ -106,4 +110,21 @@ button {
 		color: var(--button-hover-fg);
 		background-color: var(--button-hover-bg);
 	}
+}
+
+label {
+	display: block;
+	margin: var(--spacing-4) 0;
+	display: grid;
+	gap: var(--spacing-2);
+	grid-template-columns: 150px 1fr;
+	align-items: center;
+
+	span {
+		text-align: right;
+	}
+}
+
+input[type=text] {
+	padding: var(--spacing-1) var(--spacing-2);
 }
