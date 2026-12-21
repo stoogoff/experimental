@@ -17,6 +17,6 @@ export default {
 	},
 
 	update(evt) {
-		this.data.input.value = evt.srcElement.value
+		this.data.input.value = evt.target.value
 	},
 }

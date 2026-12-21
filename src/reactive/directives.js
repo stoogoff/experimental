@@ -182,10 +182,12 @@ export const directives = {
 	},
 }
 
-// register `each` first so it's parsed and removed from the node
-// before other directives are applied, so the correct scope is
-// used for the other directives on the looping node
+// register `each` first then `component` so they're parsed and
+// removed from the node before other directives are applied,
+// so the correct scope is used for the other directives on the
+// looping / component node
 directives.register('each', core.each)
+directives.register('component', core.component)
 
 // register core directives
 Object.keys(core).forEach(key => {

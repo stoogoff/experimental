@@ -1,9 +1,12 @@
 
 import { computed, model, ChangeEvent } from '../signals/index.js'
-import { isFunction } from '../utils/assert.js'
+import { isFunction, throwIfNull } from '../utils/assert.js'
 
 export class Component {
 	constructor(node, component, scope) {
+		throwIfNull(node, 'node')
+		throwIfNull(component, 'component')
+
 		this.node = node
 		this.parent = scope
 
@@ -14,6 +17,19 @@ export class Component {
 		// created data model
 		this.data = model(component.data ?? {})
 
+		// copy methods and other keys across early so computed values
+		// can make use of them
+		const skipProperties = ['data', 'computed', 'node', 'parent', 'emit']
+
+		Object.keys(component).forEach(key => {
+			if(skipProperties.includes(key)) {
+				return
+			}
+
+			// bind methods to this so the component is always `this` in the code
+			this[key] = isFunction(component[key]) ? component[key].bind(this) : component[key]
+		})
+
 		// create computed values
 		this.computed = {}
 
@@ -22,17 +38,6 @@ export class Component {
 				this.computed[comp] = computed(component.computed[comp].bind(this), [this.data])
 			})
 		}
-
-		const skipProperties = ['data', 'computed', 'node', 'parent', 'emit']
-
-		// add methods
-		Object.keys(component).forEach(key => {
-			if(skipProperties.includes(key)) {
-				return
-			}
-
-			this[key] = isFunction(component[key]) ? component[key].bind(this) : component[key]
-		})
 
 		this.created()
 	}
