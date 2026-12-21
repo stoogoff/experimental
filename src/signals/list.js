@@ -3,15 +3,13 @@ import { notNumber, isNull, throwIfNull } from '../utils/assert.js'
 import { createId } from '../utils/string.js'
 import { AddEvent, ChangeEvent, RemoveEvent } from './events.js'
 
-//const mapItem = item => ({ ...item, _id: item._id ?? createId(12) })
-
 export class List extends EventTarget {
 	#data = []
 
 	constructor(data) {
 		super()
 
-		this.#data = data ?? []//data.map(mapItem)
+		this.#data = data ?? []
 	}
 
 	[Symbol.iterator]() {
@@ -66,6 +64,7 @@ export class List extends EventTarget {
 		return this.#data.filter(item => item[property] === value)
 	}
 
+	// returns first item with matching property value
 	findByProperty(property, value) {
 		throwIfNull(property, 'property')
 

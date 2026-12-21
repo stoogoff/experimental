@@ -156,6 +156,13 @@ export const isEmptyArray = value => isNull(value) || Array.isArray(value) && va
 export const notEmptyArray = value => notNull(value) && Array.isArray(value) && value.length !== 0
 
 /**
+ * Returns true if the given value is an array.
+ * @param {*} value - The value to verify.
+ * @return {boolean}
+ */
+export const isArray = value => Array.isArray(value)
+
+/**
  * Returns true if the given value is not null and is a function.
  * @param {*} value - The value to verify.
  * @return {boolean}

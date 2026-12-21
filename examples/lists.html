@@ -47,23 +47,6 @@
 import { directives } from '../src/reactive/index.js'
 import { list } from '../src/signals/index.js'
 
-const planets = list([
-	{ name: 'Mercury', distanceAU: 0.387 },
-	{ name: 'Venus', distanceAU: 0.723 },
-	{ name: 'Venus', distanceAU: 0.728 },
-	{ name: 'Earth', distanceAU: 1 },
-	{ name: 'Mars', distanceAU: 1.5 },
-	{ name: 'Jupiter', distanceAU: 5.2 },
-])
-
-for(const p in planets) {
-	console.log(p.name)
-}
-
-console.log(planets.allByProperty('name', 'Venus'))
-console.log(planets.findByProperty('name', 'Venus'))
-
-
 directives.load(document.getElementById('mount'), {
 	array: [
 		'Mercury',
