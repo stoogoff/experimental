@@ -47,6 +47,29 @@
 import { directives } from '../src/reactive/index.js'
 import { list } from '../src/signals/index.js'
 
+class Disposable {
+	#n
+
+	constructor(n) {
+		this.#n = n
+	}
+
+	get n() {
+		return this.#n
+	}
+
+	[Symbol.dispose]() {
+		console.log(`disposing n = ${this.#n}`)
+	}
+}
+
+/* supported in latest Safari but not my current version
+for(let i = 0; i < 5; i++) {
+	using x = new Disposable(i)
+
+	console.log(`n = ${x.n}`)
+}*/
+
 directives.load(document.getElementById('mount'), {
 	array: [
 		'Mercury',
