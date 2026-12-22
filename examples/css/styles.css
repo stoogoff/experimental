@@ -128,3 +128,23 @@ label {
 input[type=text] {
 	padding: var(--spacing-1) var(--spacing-2);
 }
+
+/* Page specific */
+.red, .blue, .green {
+	padding: var(--spacing-2);
+	display: inline-block;
+	margin: var(--spacing-2) 0;
+	border-radius: var(--spacing-1);
+}
+.red {
+	background-color: oklch(57.7% 0.245 27.325);
+	color: oklch(97.1% 0.013 17.38);
+}
+.green {
+	background-color: oklch(62.7% 0.194 149.214);
+	color: oklch(98.2% 0.018 155.826);
+}
+.blue {
+	background-color: oklch(54.6% 0.245 262.881);
+	color: oklch(97% 0.014 254.604);
+}

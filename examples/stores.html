@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experimental: Stores</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header><em>q</em></header>
+
+<nav data-q-url="./menu.tpl.html"></nav>
+
+<main>
+	<h1>Stores</h1>
+
+	<p>Stores allow you to display data but not manipulate it directly.</p>
+
+	<aside id="mount">
+		<p>
+			Planet: <strong data-q-text="stores.object.name"></strong><br />
+			Distance from Sun: <strong data-q-text="stores.object.distanceAU"></strong> AU
+		</p>
+		<ul>
+			<li data-q-each="item in stores.list" data-q-text="item"></li>
+		</ul>
+	</aside>
+</main>
+
+<script type="module">
+
+import { directives } from '../src/reactive/index.js'
+
+directives.registerStore('object', {
+	name: 'Mars',
+	distanceAU: 1.5,
+})
+
+directives.registerStore('list', [
+	'Mercury',
+	'Venus',
+	'Earth',
+	'Mars',
+	'Saturn',
+])
+
+directives.load(document.getElementById('mount'))
+
+directives.load(document.querySelector('nav'))
+
+</script>
+
+</body>
+</html>

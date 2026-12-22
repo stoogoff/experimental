@@ -41,7 +41,7 @@ directives.load(document.getElementById('mount'), {
 	planet: signal('Earth'),
 
 	change(evt, _context) {
-		this.planet.value = evt.srcElement.innerText
+		this.planet.value = evt.target.innerText
 	},
 })</code></pre>
 
@@ -86,7 +86,7 @@ directives.load(document.getElementById('mount'), {
 	planet: signal('Earth'),
 
 	change(evt, _context) {
-		this.planet.value = evt.srcElement.innerText
+		this.planet.value = evt.target.innerText
 	},
 })
 

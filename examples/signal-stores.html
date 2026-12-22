@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experimental: Stores</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header><em>q</em></header>
+
+<nav data-q-url="./menu.tpl.html"></nav>
+
+<main>
+	<h1>Signal Stores</h1>
+
+	<p>Stores can use any Signal type to allow manipulation of that data..</p>
+
+	<aside id="mount">
+		<p>
+			Planet: <strong data-q-text="stores.object.name"></strong><br />
+			Distance from Sun: <strong data-q-text="stores.object.distanceAU"></strong> AU
+		</p>
+		<select data-q-change="change">
+			<option>- Choose -</option>
+			<option data-q-each="item in stores.list" data-q-text="item"></option>
+		</select>
+		<ul>
+			<li data-q-each="item in stores.list" data-q-text="item"></li>
+		</ul>
+		<button data-q-click="add">Add</button>
+		<button data-q-click="remove">Remove</button>
+	</aside>
+</main>
+
+<script type="module">
+
+import { directives } from '../src/reactive/index.js'
+import { list, model } from '../src/signals/index.js'
+import { notNull } from '../src/utils/assert.js'
+
+const planets = {
+	'Mercury': 0.387,
+	'Venus': 0.723,
+	'Earth': 1,
+	'Mars': 1.5,
+	'Saturn': 9.6,
+}
+
+const objectModel = model({
+	name: 'Mars',
+	distanceAU: planets['Mars'],
+})
+const listModel = list(Object.keys(planets))
+
+directives.registerStore('object', objectModel)
+directives.registerStore('list', listModel)
+
+directives.load(document.getElementById('mount'), {
+	change(evt, _context) {
+		const name = evt.target.value
+		const distance = planets[name] ?? null
+
+		if(notNull(distance)) {
+			objectModel.name.value = name
+			objectModel.distanceAU.value = distance
+		}
+	},
+
+	add() {
+		listModel.push('Jupiter')
+		planets['Jupiter'] = 5.2
+	},
+
+	remove() {
+		listModel.pop()
+	},
+})
+
+directives.load(document.querySelector('nav'))
+
+</script>
+
+</body>
+</html>

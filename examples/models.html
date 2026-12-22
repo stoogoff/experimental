@@ -50,7 +50,7 @@ directives.load(document.getElementById('mount'), {
 	}),
 
 	change(evt, _context) {
-		const name = evt.srcElement.innerText
+		const name = evt.target.innerText
 		const distance = planets[name] ?? null
 
 		if(notNull(distance)) {
@@ -108,7 +108,7 @@ directives.load(document.getElementById('mount'), {
 	}),
 
 	change(evt, _context) {
-		const name = evt.srcElement.innerText
+		const name = evt.target.innerText
 		const distance = planets[name] ?? null
 
 		if(notNull(distance)) {
