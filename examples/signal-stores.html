@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Experimental: Stores</title>
+<title>Experimental: Signal Stores</title>
 <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -15,11 +15,16 @@
 <main>
 	<h1>Signal Stores</h1>
 
-	<p>Stores can use any Signal type to allow manipulation of that data..</p>
+	<p>Stores are much more useful when you can manipulate their data! Stores are intended to be global data repositories which update wherever they are used in the application. The examples below use <code>signal</code>, <code>model</code>, and <code>list</code> stores to allow the UI to react to changes to the store.</p>
 
 	<aside id="mount">
+		<p>Greeting: <strong data-q-text="stores.string"></strong></p>
+		<label>
+			<span>Greeting</span>
+			<input type="text" data-q-input="stores.string">
+		</label>
 		<p>
-			Planet: <strong data-q-text="stores.object.name"></strong><br />
+			Planet: <strong data-q-text="stores.string"></strong> <strong data-q-text="stores.object.name"></strong><br />
 			Distance from Sun: <strong data-q-text="stores.object.distanceAU"></strong> AU
 		</p>
 		<select data-q-change="change">
@@ -32,12 +37,11 @@
 		<button data-q-click="add">Add</button>
 		<button data-q-click="remove">Remove</button>
 	</aside>
-</main>
 
-<script type="module">
+	<p>The Javascript for this example is as follows:</p>
 
-import { directives } from '../src/reactive/index.js'
-import { list, model } from '../src/signals/index.js'
+	<pre><code>import { directives } from '../src/reactive/index.js'
+import { list, model, signal } from '../src/signals/index.js'
 import { notNull } from '../src/utils/assert.js'
 
 const planets = {
@@ -48,14 +52,90 @@ const planets = {
 	'Saturn': 9.6,
 }
 
+const STARTING_KEY = 'Mars'
+
 const objectModel = model({
-	name: 'Mars',
-	distanceAU: planets['Mars'],
+	name: STARTING_KEY,
+	distanceAU: planets[STARTING_KEY],
 })
 const listModel = list(Object.keys(planets))
 
 directives.registerStore('object', objectModel)
 directives.registerStore('list', listModel)
+directives.registerStore('string', signal('Hello'))
+
+directives.load(document.getElementById('mount'), {
+	change(evt, _context) {
+		const name = evt.target.value
+		const distance = planets[name] ?? null
+
+		if(notNull(distance)) {
+			objectModel.name.value = name
+			objectModel.distanceAU.value = distance
+		}
+	},
+
+	add() {
+		listModel.push('Jupiter')
+		planets['Jupiter'] = 5.2
+	},
+
+	remove() {
+		listModel.pop()
+	},
+})</code></pre>
+
+	<p><em>Note:</em> None of the Javascript code changes the value of the <code>string</code> store, this is all handled automatically by the underlying code and the way the <code>data-q-*</code> attributes work.</p>
+
+	<p>The HTML for this example looks like this:</p>
+
+	<pre><code>&lt;aside id="mount">
+	&lt;p>Greeting: &lt;strong data-q-text="stores.string">&lt;/strong>&lt;/p>
+	&lt;label>
+		&lt;span>Greeting&lt;/span>
+		&lt;input type="text" data-q-input="stores.string">
+	&lt;/label>
+	&lt;p>
+		Planet: &lt;strong data-q-text="stores.string">&lt;/strong> &lt;strong data-q-text="stores.object.name">&lt;/strong>&lt;br />
+		Distance from Sun: &lt;strong data-q-text="stores.object.distanceAU">&lt;/strong> AU
+	&lt;/p>
+	&lt;select data-q-change="change">
+		&lt;option>- Choose -&lt;/option>
+		&lt;option data-q-each="item in stores.list" data-q-text="item">&lt;/option>
+	&lt;/select>
+	&lt;ul>
+		&lt;li data-q-each="item in stores.list" data-q-text="item">&lt;/li>
+	&lt;/ul>
+	&lt;button data-q-click="add">Add&lt;/button>
+	&lt;button data-q-click="remove">Remove&lt;/button>
+&lt;/aside></code></pre>
+</main>
+
+<script type="module">
+
+import { directives } from '../src/reactive/index.js'
+import { list, model, signal } from '../src/signals/index.js'
+import { notNull } from '../src/utils/assert.js'
+
+const planets = {
+	'Mercury': 0.387,
+	'Venus': 0.723,
+	'Earth': 1,
+	'Mars': 1.5,
+	'Saturn': 9.6,
+}
+
+const STARTING_KEY = 'Mars'
+
+const objectModel = model({
+	name: STARTING_KEY,
+	distanceAU: planets[STARTING_KEY],
+})
+const listModel = list(Object.keys(planets))
+
+directives.registerStore('object', objectModel)
+directives.registerStore('list', listModel)
+directives.registerStore('string', signal('Hello'))
 
 directives.load(document.getElementById('mount'), {
 	change(evt, _context) {

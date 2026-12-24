@@ -15,9 +15,10 @@
 <main>
 	<h1>Stores</h1>
 
-	<p>Stores allow you to display data but not manipulate it directly.</p>
+	<p>Stores allow you to display data but not manipulate it directly. Stores are registered using the <code>directives.registerStore(name, store)</code> method. They can accept any type of data and can be referenced in <code>data-q-*</code> directives by name using <code>stores.</code> prefix.</p>
 
 	<aside id="mount">
+		<p>Greeting: <strong data-q-text="stores.string"></strong></p>
 		<p>
 			Planet: <strong data-q-text="stores.object.name"></strong><br />
 			Distance from Sun: <strong data-q-text="stores.object.distanceAU"></strong> AU
@@ -26,17 +27,48 @@
 			<li data-q-each="item in stores.list" data-q-text="item"></li>
 		</ul>
 	</aside>
+
+	<p>The above was achieved using the following Javascript:</p>
+	<pre><code>import { directives } from '../src/reactive/index.js'
+
+directives.registerStore('string', 'Hello')
+directives.registerStore('object', {
+	name: 'Mars',
+	distanceAU: 1.5,
+})
+directives.registerStore('list', [
+	'Mercury',
+	'Venus',
+	'Earth',
+	'Mars',
+	'Saturn',
+])
+
+directives.load(document.getElementById('mount'))</code></pre>
+
+	<p>The following HTML was used to render the stores:</p>
+
+	<pre><code>&lt;aside id="mount">
+	&lt;p>Greeting: &lt;strong data-q-text="stores.string">&lt;/strong>&lt;/p>
+	&lt;p>
+		Planet: &lt;strong data-q-text="stores.object.name">&lt;/strong>&lt;br />
+		Distance from Sun: &lt;strong data-q-text="stores.object.distanceAU">&lt;/strong> AU
+	&lt;/p>
+	&lt;ul>
+		&lt;li data-q-each="item in stores.list" data-q-text="item">&lt;/li>
+	&lt;/ul>
+&lt;/aside></code></pre>
 </main>
 
 <script type="module">
 
 import { directives } from '../src/reactive/index.js'
 
+directives.registerStore('string', 'Hello')
 directives.registerStore('object', {
 	name: 'Mars',
 	distanceAU: 1.5,
 })
-
 directives.registerStore('list', [
 	'Mercury',
 	'Venus',
